@@ -18,8 +18,6 @@ Kiuki.com API uses API Key-based authentication to ensure secure access to the p
 
 Each API request must include the following HTTP headers:  
 ```
-X-Auth-Method: api-key
-X-Api-Key: YOUR_API_KEY
 X-Api-Secret: YOUR_API_SECRET
 ```
 
@@ -28,8 +26,6 @@ X-Api-Secret: YOUR_API_SECRET
 
 ```
 curl -X GET "https://api.kiuki.com/v1/payment/intent" \
-      -H "X-Auth-Method: api-key" \
-      -H "X-Api-Key: YOUR_API_KEY" \
       -H "X-Api-Secret: YOUR_API_SECRET"
 ```
 ### 3. Security Best Practices  
@@ -39,6 +35,181 @@ curl -X GET "https://api.kiuki.com/v1/payment/intent" \
 - Rotate API keys periodically for security. 
 
 ## API Endpoints
+### Products
+#### List Products
+> GET /v1/products
+
+Request:
+```
+?category=groceries&per_page=20&page=0
+```
+Response:
+```
+{
+  "products": [
+    {
+      "enable_search": true,
+      "enable_checkout": true,
+      "id": "PROD-12345",
+      "title": "Organic Whole Milk - 1 Gallon",
+      "description": "Fresh organic whole milk from grass-fed cows. Rich in calcium and vitamin D.",
+      "link": "https://api.kiuki.com/products/PROD-12345",
+      "product_category": "Dairy & Eggs > Milk",
+      "image_link": "https://cdn.kiuki.com/images/milk-gallon.jpg",
+      "price": "5.99 USD",
+      "availability": "in_stock",
+      "seller_name": "Fresh Farms Market",
+      "seller_url": "https://freshfarms.kiuki.com",
+      "return_policy": "https://freshfarms.kiuki.com/returns",
+      "return_window": 7,
+      "gtin": "012345678901",
+      "brand": "Happy Cow Dairy",
+      "condition": "new",
+      "inventory_quantity": 150,
+      "product_review_count": 234,
+      "product_review_rating": 4.7
+    },
+    {
+      "enable_search": true,
+      "enable_checkout": true,
+      "id": "PROD-12346",
+      "title": "Organic Bananas - 3 lbs",
+      "description": "Fresh organic bananas, perfect ripeness guaranteed.",
+      "link": "https://api.kiuki.com/products/PROD-12346",
+      "product_category": "Fresh Produce > Fruits",
+      "image_link": "https://cdn.kiuki.com/images/bananas.jpg",
+      "price": "2.99 USD",
+      "availability": "in_stock",
+      "seller_name": "Fresh Farms Market",
+      "seller_url": "https://freshfarms.kiuki.com",
+      "return_policy": "https://freshfarms.kiuki.com/returns",
+      "return_window": 3,
+      "brand": "Tropical Farms",
+      "condition": "new",
+      "inventory_quantity": 450,
+      "product_review_count": 512,
+      "product_review_rating": 4.8
+    }
+  ]
+}
+```
+#### Search Products
+
+> GET /products/search
+
+Request:
+```
+?q=organic%20milk&limit=10&include_substitutes=true
+```
+Response:
+```
+{
+  "products": [
+    {
+      "enable_search": true,
+      "enable_checkout": true,
+      "id": "PROD-12345",
+      "title": "Organic Whole Milk - 1 Gallon",
+      "description": "Fresh organic whole milk from grass-fed cows. Rich in calcium and vitamin D.",
+      "link": "https://api.kiuki.com/products/PROD-12345",
+      "product_category": "Dairy & Eggs > Milk",
+      "image_link": "https://cdn.kiuki.com/images/milk-gallon.jpg",
+      "price": "5.99 USD",
+      "availability": "in_stock",
+      "seller_name": "Fresh Farms Market",
+      "seller_url": "https://freshfarms.kiuki.com",
+      "return_policy": "https://freshfarms.kiuki.com/returns",
+      "return_window": 7,
+      "gtin": "012345678901",
+      "brand": "Happy Cow Dairy",
+      "condition": "new",
+      "inventory_quantity": 150,
+      "popularity_score": 4.7,
+      "product_review_count": 234,
+      "product_review_rating": 4.7
+    },
+    {
+      "enable_search": true,
+      "enable_checkout": true,
+      "id": "PROD-12347",
+      "title": "Organic 2% Reduced Fat Milk - 1 Gallon",
+      "description": "Organic 2% milk with reduced fat content. Great taste, fewer calories.",
+      "link": "https://api.kiuki.com/products/PROD-12347",
+      "product_category": "Dairy & Eggs > Milk",
+      "image_link": "https://cdn.kiuki.com/images/milk-2percent.jpg",
+      "price": "5.49 USD",
+      "availability": "in_stock",
+      "seller_name": "Fresh Farms Market",
+      "seller_url": "https://freshfarms.kiuki.com",
+      "return_policy": "https://freshfarms.kiuki.com/returns",
+      "return_window": 7,
+      "gtin": "012345678902",
+      "brand": "Happy Cow Dairy",
+      "condition": "new",
+      "inventory_quantity": 200,
+      "popularity_score": 4.6,
+      "product_review_count": 189,
+      "product_review_rating": 4.6
+    }
+  ]
+}
+```
+
+#### Get Product Details
+
+> GET /products/{id}
+
+Request:
+```
+PRODUCT_001
+```
+Response:
+```
+{
+  "enable_search": true,
+  "enable_checkout": true,
+  "id": "PROD-12345",
+  "title": "Organic Whole Milk - 1 Gallon",
+  "description": "Fresh organic whole milk from grass-fed cows. Rich in calcium and vitamin D. Our dairy partners follow strict organic farming practices.",
+  "link": "https://api.kiuki.com/products/PROD-12345",
+  "product_category": "Dairy & Eggs > Milk",
+  "image_link": "https://cdn.kiuki.com/images/milk-gallon.jpg",
+  "additional_image_link": [
+    "https://cdn.kiuki.com/images/milk-gallon-side.jpg",
+    "https://cdn.kiuki.com/images/milk-gallon-label.jpg"
+  ],
+  "price": "5.99 USD",
+  "availability": "in_stock",
+  "inventory_quantity": 150,
+  "seller_name": "Fresh Farms Market",
+  "seller_url": "https://freshfarms.kiuki.com",
+  "seller_privacy_policy": "https://freshfarms.kiuki.com/privacy",
+  "seller_tos": "https://freshfarms.kiuki.com/terms",
+  "return_policy": "https://freshfarms.kiuki.com/returns",
+  "return_window": 7,
+  "gtin": "012345678901",
+  "mpn": "HCD-WM-GAL-001",
+  "brand": "Happy Cow Dairy",
+  "condition": "new",
+  "weight": "8.6 lbs",
+  "dimensions": "6 x 6 x 11 inches",
+  "length": "6 in",
+  "width": "6 in",
+  "height": "11 in",
+  "unit_pricing_measure": "1 gallon",
+  "base_measure": "1 gallon",
+  "expiration_date": "2025-12-15",
+  "product_review_count": 234,
+  "product_review_rating": 4.7,
+  "store_review_count": 1523,
+  "store_review_rating": 4.8,
+  "popularity_score": 4.7,
+  "return_rate": 0.5,
+  "related_product_id": "PROD-12347,PROD-12348",
+  "relationship_type": "alternative"
+}
+```
+
 ### Checkout
 #### Create Checkout Session
 
