@@ -1,5 +1,10 @@
 # Kiuki Agentic Commerce API  
-The Kiuki.com API is a RESTful Agentic Commerce API that helps LLMs add grocery shopping features.  
+The Kiuki Agentic Commerce API is a modern, multi-vendor e-commerce API designed specifically for LLM-powered shopping experiences. With a clean, deterministic REST architecture and built-in support for Shared Payment Tokens (SPT/SPD), Kiuki enables autonomous agents to safely create carts, update orders, calculate totals, and complete purchases across multiple independent merchants — all without exposing sensitive payment information.
+
+Built for simplicity and reliability, the API offers a fully structured checkout lifecycle, including creating sessions, updating items, selecting fulfillment options, retrieving real-time totals, and completing orders using tokenized payment data. Each endpoint is designed to be agent-friendly: predictable schemas, explicit error codes, and stable one-shot operations that eliminate the complexity of multi-step payments or UI-dependent flows.
+
+Kiuki’s platform is inherently multi-vendor, meaning agents can shop across a wide range of merchants in a unified format. The API abstracts away catalog variations, fulfillment differences, and payment details, giving developers a consistent interface for building intelligent shopping assistants, agent-driven automations, or autonomous purchasing systems.
+Secure, scalable, and optimized for LLM reasoning, the Kiuki API brings agentic e-commerce to life — enabling frictionless purchasing experiences for real users, powered by real agents.
 
 ## Base URL  
 The Kiuki.com API follows a RESTful structure with the following base URL:  
