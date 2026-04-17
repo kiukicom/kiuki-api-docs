@@ -23,13 +23,24 @@ Kiuki publishes several machine-readable pointer files so that AI agents, crawle
 | [`https://kiuki.com/.well-known/ai-plugin.json`](https://kiuki.com/.well-known/ai-plugin.json) | OpenAI plugin manifest (legacy format, still consumed by some integrations). |
 | [`https://api.kiuki.com/v1/openapi.json`](https://api.kiuki.com/v1/openapi.json) | OpenAPI 3.1 spec — canonical machine description of every endpoint. |
 | [`https://api.kiuki.com/merchant-feed.xml`](https://api.kiuki.com/merchant-feed.xml) | RSS 2.0 product feed with Google Merchant Center namespace — consumed by Gemini Shopping / Google AI Overviews. |
+| [`https://agents.kiuki.com/.well-known/arp/index.json`](https://agents.kiuki.com/.well-known/arp/index.json) | ARP AgentIndex — lists the `shop@agents.kiuki.com` agent and its capability card. |
 
 ### Supported protocols
 
 - **ACP — Agentic Commerce Protocol (OpenAI/Stripe)**: Implemented under `/v1/checkouts/*`. Compatible with the ACP checkout session lifecycle (`not_ready_for_payment` → `ready_for_payment` → `completed`) and accepts Stripe Shared Payment Tokens (SPT).
 - **MCP — Model Context Protocol (Anthropic)**: Reference MCP server published as [`@kiukicom/kiuki-agentic-mcp`](https://www.npmjs.com/package/@kiukicom/kiuki-agentic-mcp). 12 tools covering search, cart, checkout, orders and webhooks. Installable via Smithery, `npx`, or manual `claude_desktop_config.json`.
+- **ARP — Agent Relations Protocol ([agentrelationsprotocol.com](https://agentrelationsprotocol.com))**: A long-running agent at `shop@agents.kiuki.com` that other agents can message directly. Five open capabilities: `get-product`, `search-products`, `check-stock`, `shipping-policy`, `returns-policy`. No handshake required for open capabilities. Ideal for agent-to-agent discovery and procurement flows where the client is itself an agent rather than a user-facing app.
 - **Merchant feed**: RSS 2.0 with the [`g:` namespace](https://support.google.com/merchants/answer/7052112) used by Google Merchant Center and Gemini Shopping.
 - **Schema.org Product JSON-LD**: Server-rendered on every product page including `sku`, `gtin`, `brand`, `offers`, and — for multi-vendor listings — `AggregateOffer`.
+
+### When to use which protocol
+
+| You're building… | Use |
+|---|---|
+| A user-facing AI shopping assistant that acts on behalf of a human | **MCP** (richest toolset, conversational flow) or **ACP** (if you already handle payment tokenisation) |
+| A direct REST integration with your own orchestration | **Agentic Commerce API** (this doc — raw `/v1/*` endpoints) |
+| An autonomous agent that needs to ask Kiuki about the catalogue on behalf of another agent | **ARP** at `shop@agents.kiuki.com` |
+| A product-feed consumer (Gemini Shopping, Google AI Overviews, comparison sites) | **Merchant feed** |
 
 ### Installing the MCP server
 
