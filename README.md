@@ -11,6 +11,49 @@ The Kiuki.com API follows a RESTful structure with the following base URL:
 https://api.kiuki.com/v1/  
 All API requests must be sent via **HTTPS** to ensure security.  
 
+## Discovery & Agent Protocols
+
+Kiuki publishes several machine-readable pointer files so that AI agents, crawlers and integrations can auto-discover the surface.
+
+| URL | Purpose |
+|-----|---------|
+| [`https://kiuki.com/llms.txt`](https://kiuki.com/llms.txt) | Human + agent readable site summary following the [llms.txt convention](https://llmstxt.org). |
+| [`https://kiuki.com/.well-known/mcp.json`](https://kiuki.com/.well-known/mcp.json) | Model Context Protocol server install descriptor — npm package, Smithery install URL, Claude Desktop config, config schema. |
+| [`https://kiuki.com/.well-known/agentic-commerce.json`](https://kiuki.com/.well-known/agentic-commerce.json) | Pointer file listing ACP base URL, auth, payment providers, webhook events and the merchant feed. |
+| [`https://kiuki.com/.well-known/ai-plugin.json`](https://kiuki.com/.well-known/ai-plugin.json) | OpenAI plugin manifest (legacy format, still consumed by some integrations). |
+| [`https://api.kiuki.com/v1/openapi.json`](https://api.kiuki.com/v1/openapi.json) | OpenAPI 3.1 spec — canonical machine description of every endpoint. |
+| [`https://api.kiuki.com/merchant-feed.xml`](https://api.kiuki.com/merchant-feed.xml) | RSS 2.0 product feed with Google Merchant Center namespace — consumed by Gemini Shopping / Google AI Overviews. |
+
+### Supported protocols
+
+- **ACP — Agentic Commerce Protocol (OpenAI/Stripe)**: Implemented under `/v1/checkouts/*`. Compatible with the ACP checkout session lifecycle (`not_ready_for_payment` → `ready_for_payment` → `completed`) and accepts Stripe Shared Payment Tokens (SPT).
+- **MCP — Model Context Protocol (Anthropic)**: Reference MCP server published as [`@kiukicom/kiuki-agentic-mcp`](https://www.npmjs.com/package/@kiukicom/kiuki-agentic-mcp). 12 tools covering search, cart, checkout, orders and webhooks. Installable via Smithery, `npx`, or manual `claude_desktop_config.json`.
+- **Merchant feed**: RSS 2.0 with the [`g:` namespace](https://support.google.com/merchants/answer/7052112) used by Google Merchant Center and Gemini Shopping.
+- **Schema.org Product JSON-LD**: Server-rendered on every product page including `sku`, `gtin`, `brand`, `offers`, and — for multi-vendor listings — `AggregateOffer`.
+
+### Installing the MCP server
+
+```bash
+# One-shot (via npx, no install)
+npx -y @kiukicom/kiuki-agentic-mcp
+
+# Claude Desktop — add to claude_desktop_config.json
+{
+  "mcpServers": {
+    "kiuki": {
+      "command": "npx",
+      "args": ["-y", "@kiukicom/kiuki-agentic-mcp"],
+      "env": {
+        "KIUKI_API_URL": "https://api.kiuki.com",
+        "KIUKI_API_KEY": "<your_api_key>"
+      }
+    }
+  }
+}
+```
+
+Request an API key at **support@kiuki.com**.
+
 ## Authentication & Security  
 
 Kiuki.com API uses API Key-based authentication to ensure secure access to the platform. Each request must include authentication headers to validate the partner's identity.  
